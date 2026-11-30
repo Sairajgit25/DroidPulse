@@ -64,6 +64,7 @@ class PreferencesDataSource @Inject constructor(
     val DISMISSED_NOTIFICATION_CARD = booleanPreferencesKey("dismissed_notification_card")
     val DISMISSED_BATTERY_CARD = booleanPreferencesKey("dismissed_battery_card")
     val LAST_CACHED_SNAPSHOT = stringPreferencesKey("last_cached_snapshot")
+    val GITHUB_REPO_SLUG = stringPreferencesKey("github_repo_slug")
   }
 
   val preferencesFlow: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
@@ -75,6 +76,7 @@ class PreferencesDataSource @Inject constructor(
       dismissedUsageCard = prefs[Keys.DISMISSED_USAGE_CARD] ?: false,
       dismissedNotificationCard = prefs[Keys.DISMISSED_NOTIFICATION_CARD] ?: false,
       dismissedBatteryCard = prefs[Keys.DISMISSED_BATTERY_CARD] ?: false,
+      githubRepoSlug = prefs[Keys.GITHUB_REPO_SLUG].orEmpty(),
     )
   }
 
@@ -104,6 +106,10 @@ class PreferencesDataSource @Inject constructor(
 
   suspend fun dismissBatteryCard() {
     context.dataStore.edit { it[Keys.DISMISSED_BATTERY_CARD] = true }
+  }
+
+  suspend fun setGitHubRepoSlug(slug: String) {
+    context.dataStore.edit { it[Keys.GITHUB_REPO_SLUG] = slug.trim() }
   }
 
   suspend fun saveLastSnapshot(snapshot: SystemSnapshot) {

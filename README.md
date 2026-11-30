@@ -45,3 +45,22 @@ Because Android OEMs aggressively kill background services, follow these steps f
    - Open **App Info → Battery usage** → Enable **Allow background activity** and **Allow auto launch**.
 
 > **Android 15+ Note**: Android 15 enforces a 6-hour per-24h runtime budget for `dataSync` foreground services while the app stays in the background. `MonitorForegroundService` implements `onTimeout()` to stop cleanly and sync the toggle state whenever that OS limit is reached.
+
+---
+
+## Download APK on GitHub Releases
+
+1. Publish a signed APK release (`app-release.apk`) under your repository's **GitHub → Releases** page (or configure `owner/repo` inside DroidPulse under **Home → GitHub APK & Open Source** or **Settings → GitHub APK**).
+2. Inside the app, tap **Check Release** to query the latest release tag and `.apk` asset size via the GitHub Releases API, then tap **Download APK on GitHub** to open the release asset directly in your browser.
+3. For security verification, inspect the downloaded `.apk` signing certificate SHA-256 hash offline inside DroidPulse's **Security** screen.
+
+---
+
+## Open Source Licenses
+
+DroidPulse is built on open-source software and typefaces, all viewable interactively inside the app under **Settings → Licenses** (`OpenSourceLicenseCatalog`):
+
+- **Apache License 2.0**: Kotlin Standard Library, Kotlinx Coroutines & Serialization, Jetpack Compose Material 3, AndroidX Core / Activity / Lifecycle / Navigation / Room / DataStore / WorkManager / Credentials, Dagger Hilt, Firebase Android SDKs & Firebase AI On-Device, Google Identity Services (`googleid`), and Vico Compose M3 Charts.
+- **SIL Open Font License 1.1**: Bricolage Grotesque, Plus Jakarta Sans, Space Grotesk, Inter, and JetBrains Mono.
+- **MIT / EPL 1.0 (Test & Verification)**: Robolectric (MIT) and JUnit 4 (EPL 1.0).
+

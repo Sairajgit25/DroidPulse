@@ -147,6 +147,35 @@ class AppLaunchRobolectricTest {
     composeTestRule.onNodeWithTag("ai_back_button").performClick()
     composeTestRule.waitForIdle()
 
+    // Home -> Open GitHub APK & Open Source Licenses card
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("home_github_licenses_card"))
+    composeTestRule.onNodeWithTag("home_github_apk_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("about_licenses_list").assertExists()
+    composeTestRule.onNodeWithTag("about_licenses_list")
+      .performScrollToNode(hasTestTag("github_apk_download_card"))
+    composeTestRule.onNodeWithTag("github_apk_download_card").assertExists()
+    composeTestRule.onNodeWithTag("about_licenses_list")
+      .performScrollToNode(hasTestTag("about_tab_licenses"))
+    composeTestRule.onNodeWithTag("about_tab_licenses").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("about_licenses_content").assertExists()
+    composeTestRule.onNodeWithTag("about_licenses_list")
+      .performScrollToNode(hasTestTag("licenses_search_input"))
+    composeTestRule.onNodeWithTag("licenses_search_input").assertExists()
+    composeTestRule.onNodeWithTag("about_licenses_list")
+      .performScrollToNode(hasTestTag("license_item_kotlin-stdlib"))
+    composeTestRule.onNodeWithTag("license_item_kotlin-stdlib").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("license_detail_dialog").assertExists()
+    composeTestRule.onNodeWithTag("license_detail_close_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("about_licenses_list")
+      .performScrollToNode(hasTestTag("about_back_button"))
+    composeTestRule.onNodeWithTag("about_back_button").performClick()
+    composeTestRule.waitForIdle()
+
     // Navigate to Status -> capture sample
     composeTestRule.onNodeWithTag("nav_status").performClick()
     composeTestRule.waitForIdle()
@@ -188,7 +217,7 @@ class AppLaunchRobolectricTest {
     composeTestRule.onNodeWithTag("security_mode_permissions").performClick()
     composeTestRule.waitForIdle()
 
-    // Open Settings Bottom Sheet -> toggle switches & open Permission Audit
+    // Open Settings Bottom Sheet -> verify GitHub APK & Open Source section and open Licenses
     composeTestRule.onNodeWithTag("topbar_settings_button").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("settings_cloud_hub_button").assertExists()
@@ -200,6 +229,19 @@ class AppLaunchRobolectricTest {
     composeTestRule.onNodeWithTag("settings_dark_mode_switch").performClick()
     composeTestRule.waitForIdle()
 
+    composeTestRule.onNodeWithTag("settings_github_apk_section").performScrollTo()
+    composeTestRule.onNodeWithTag("settings_github_apk_button").assertExists()
+    composeTestRule.onNodeWithTag("settings_open_source_licenses_button")
+      .performScrollTo()
+      .performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("about_licenses_content").assertExists()
+    composeTestRule.onNodeWithTag("about_back_button").performClick()
+    composeTestRule.waitForIdle()
+
+    // Open Settings Bottom Sheet -> open Permission Audit
+    composeTestRule.onNodeWithTag("topbar_settings_button").performClick()
+    composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("settings_permission_audit_button")
       .performScrollTo()
       .performClick()

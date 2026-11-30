@@ -31,7 +31,9 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DataUsage
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -101,6 +103,8 @@ fun DashboardScreen(
   onNavigateToPermissionAudit: () -> Unit,
   onNavigateToCloudHub: () -> Unit = {},
   onNavigateToAiAdvisor: () -> Unit = {},
+  onNavigateToAboutGitHubApk: () -> Unit = {},
+  onNavigateToOpenSourceLicenses: () -> Unit = {},
   onOpenProcessInspector: (String) -> Unit,
   modifier: Modifier = Modifier,
   viewModel: DashboardViewModel = hiltViewModel(),
@@ -790,6 +794,89 @@ fun DashboardScreen(
           onClick = onNavigateToCloudHub,
           modifier = Modifier.testTag("home_cloud_hub_button"),
         )
+      }
+    }
+
+    // GitHub APK Releases & Open Source Licenses Card
+    item(key = "home_github_licenses_card") {
+      BotanicalCard(
+        modifier = Modifier.testTag("home_github_licenses_card"),
+        cornerRadius = 24.dp,
+        contentPadding = 16.dp,
+      ) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          Box(
+            modifier = Modifier
+              .size(46.dp)
+              .clip(RoundedCornerShape(14.dp))
+              .background(colors.secondaryFixed),
+            contentAlignment = Alignment.Center,
+          ) {
+            Icon(
+              imageVector = Icons.Filled.Download,
+              contentDescription = stringResource(R.string.github_apk_icon_cd),
+              tint = colors.cobalt,
+              modifier = Modifier.size(24.dp),
+            )
+          }
+          Column(modifier = Modifier.weight(1f)) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              Text(
+                text = stringResource(R.string.about_home_card_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f, fill = false),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
+              StatusPillBadge(
+                text = "v${com.example.BuildConfig.VERSION_NAME}",
+                containerColor = colors.secondaryFixed,
+                contentColor = colors.onSecondaryFixed,
+                showDot = false,
+              )
+            }
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+              text = stringResource(R.string.about_home_card_subtitle),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          TactilePillButton(
+            text = stringResource(R.string.about_home_card_apk_cta),
+            icon = Icons.Filled.Download,
+            tone = TactileButtonTone.SECONDARY,
+            compact = true,
+            onClick = onNavigateToAboutGitHubApk,
+            modifier = Modifier
+              .weight(1f)
+              .testTag("home_github_apk_button"),
+          )
+          TactilePillButton(
+            text = stringResource(R.string.about_home_card_licenses_cta),
+            icon = Icons.Filled.Gavel,
+            tone = TactileButtonTone.SUBTLE,
+            compact = true,
+            onClick = onNavigateToOpenSourceLicenses,
+            modifier = Modifier
+              .weight(1f)
+              .testTag("home_licenses_button"),
+          )
+        }
       }
     }
 

@@ -114,4 +114,35 @@
     <string name="ai_download_model_cta">Download Model</string>
     <string name="ai_downloading_model">Downloading…</string>
     <string name="ai_refresh_on_device_cd">Refresh on-device AI status</string>
+
+    <!-- GitHub APK Releases & Open Source Licenses -->
+    <string name="about_title">Releases &amp; Licenses</string>
+    <string name="about_subtitle">GitHub APK distribution &amp; open-source attributions</string>
+    <string name="about_back_cd">Navigate back</string>
+    <string name="about_tab_github_apk">GitHub APK</string>
+    <string name="about_tab_licenses">Licenses</string>
+    <string name="github_apk_icon_cd">Android APK release emblem</string>
+    <string name="github_apk_hero_title">DroidPulse Android APK</string>
+    <string name="github_apk_repo_section_title">Download APK on GitHub</string>
+    <string name="github_apk_repo_section_body">Configure your GitHub repository to check the latest published release tag and download signed APK builds in your browser.</string>
+    <string name="github_repo_input_label">GitHub Repository (owner/repo or URL)</string>
+    <string name="github_repo_input_placeholder">owner/droidpulse</string>
+    <string name="github_repo_input_helper">Example: octocat/droidpulse or https://github.com/octocat/droidpulse</string>
+    <string name="github_repo_clear_cd">Clear GitHub repository</string>
+    <string name="github_repo_save_cta">Save Repo</string>
+    <string name="github_check_release_cta">Check Release</string>
+    <string name="github_download_apk_cta">Download APK on GitHub</string>
+    <string name="github_all_releases_cta">All Releases</string>
+    <string name="github_copy_url_cta">Copy Link</string>
+    <string name="github_apk_security_title">Play-Safe Browser Download</string>
+    <string name="github_apk_security_body">DroidPulse opens GitHub Releases directly in your system browser without requesting high-risk install permissions or dynamic code loading. You can also verify downloaded APK SHA-256 certificates offline inside Security.</string>
+    <string name="licenses_icon_cd">Open source licenses emblem</string>
+    <string name="licenses_hero_title">Open Source Licenses</string>
+    <string name="licenses_search_placeholder">Search libraries, authors, or licenses</string>
+    <string name="licenses_clear_search_cd">Clear license search</string>
+    <string name="licenses_empty_message">No open-source libraries match your current filter.</string>
+    <string name="about_home_card_title">GitHub APK &amp; Open Source</string>
+    <string name="about_home_card_subtitle">Download signed APK builds from GitHub Releases and view library licenses</string>
+    <string name="about_home_card_apk_cta">GitHub APK</string>
+    <string name="about_home_card_licenses_cta">Licenses</string>
 </resources>

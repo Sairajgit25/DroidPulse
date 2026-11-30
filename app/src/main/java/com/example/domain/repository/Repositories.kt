@@ -10,6 +10,7 @@ import com.example.domain.model.CloudAiDiagnosisRecord
 import com.example.domain.model.CloudPermissionAuditRecord
 import com.example.domain.model.CloudSecurityLogRecord
 import com.example.domain.model.CloudTelemetryRecord
+import com.example.domain.model.GitHubReleaseInfo
 import com.example.domain.model.HealthReport
 import com.example.domain.model.NetworkDiagnostics
 import com.example.domain.model.OnDeviceDownloadState
@@ -38,6 +39,7 @@ data class UserPreferences(
   val dismissedUsageCard: Boolean = false,
   val dismissedNotificationCard: Boolean = false,
   val dismissedBatteryCard: Boolean = false,
+  val githubRepoSlug: String = "",
 )
 
 interface SystemMonitorRepository {
@@ -87,7 +89,12 @@ interface PreferencesRepository {
   suspend fun dismissUsageCard()
   suspend fun dismissNotificationCard()
   suspend fun dismissBatteryCard()
+  suspend fun setGitHubRepoSlug(slug: String)
   suspend fun applySyncedPreferencesLocally(preferences: UserPreferences)
+}
+
+interface GitHubReleaseRepository {
+  suspend fun fetchLatestRelease(repoSlug: String): Result<GitHubReleaseInfo?>
 }
 
 interface RemoteConfigRepository {

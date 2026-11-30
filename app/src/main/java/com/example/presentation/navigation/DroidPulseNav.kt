@@ -28,6 +28,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CloudSync
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.ListAlt
 import androidx.compose.material.icons.filled.Memory
@@ -86,9 +88,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.BuildConfig
 import com.example.R
 import com.example.domain.model.AuthUser
 import com.example.domain.repository.UserPreferences
+import com.example.presentation.about.AboutLicensesScreen
+import com.example.presentation.about.AboutTab
 import com.example.presentation.ai.AiAdvisorScreen
 import com.example.presentation.audit.PermissionAuditScreen
 import com.example.presentation.cloud.CloudHubScreen
@@ -132,6 +137,9 @@ data object CloudHubRoute
 
 @Serializable
 data object AiAdvisorRoute
+
+@Serializable
+data class AboutLicensesRoute(val initialTabIndex: Int = 0)
 
 private data class TopLevelDestination(
   val route: Any,
@@ -250,6 +258,12 @@ fun DroidPulseAppScaffold(
     }
   }
 
+  fun openAboutLicenses(initialTab: AboutTab = AboutTab.GITHUB_APK) {
+    navController.navigate(AboutLicensesRoute(initialTabIndex = initialTab.ordinal)) {
+      launchSingleTop = true
+    }
+  }
+
   val activeSubtitle = when {
     currentDestination?.hasRoute<StatusRoute>() == true -> "Status"
     currentDestination?.hasRoute<MemoryRoute>() == true -> "Memory"
@@ -260,6 +274,7 @@ fun DroidPulseAppScaffold(
     currentDestination?.hasRoute<PermissionAuditRoute>() == true -> "Permission Audit"
     currentDestination?.hasRoute<CloudHubRoute>() == true -> "Cloud & Config"
     currentDestination?.hasRoute<AiAdvisorRoute>() == true -> "AI Advisor"
+    currentDestination?.hasRoute<AboutLicensesRoute>() == true -> "Releases & Licenses"
     else -> "Home"
   }
 
@@ -372,6 +387,8 @@ fun DroidPulseAppScaffold(
               onNavigateToPermissionAudit = { openPermissionAudit() },
               onNavigateToCloudHub = { openCloudHub() },
               onNavigateToAiAdvisor = { openAiAdvisor() },
+              onNavigateToAboutGitHubApk = { openAboutLicenses(AboutTab.GITHUB_APK) },
+              onNavigateToOpenSourceLicenses = { openAboutLicenses(AboutTab.OPEN_SOURCE_LICENSES) },
               onOpenProcessInspector = { pkg -> openProcessInspector(pkg) },
             )
           }
@@ -426,6 +443,13 @@ fun DroidPulseAppScaffold(
               onNavigateBack = { navController.popBackStack() },
               onNavigateToPermissionAudit = { openPermissionAudit() },
               onNavigateToSecurityAlerts = { openSecurityAlerts() },
+            )
+          }
+          composable<AboutLicensesRoute> { entry ->
+            val route = entry.toRoute<AboutLicensesRoute>()
+            AboutLicensesScreen(
+              initialTabIndex = route.initialTabIndex,
+              onNavigateBack = { navController.popBackStack() },
             )
           }
         }
@@ -615,6 +639,78 @@ fun DroidPulseAppScaffold(
               .minimumInteractiveComponentSize(),
           ) {
             Text("Battery Settings")
+          }
+        }
+
+        HorizontalDivider(color = colors.cardBorder)
+
+        BotanicalInnerTile(
+          cornerRadius = 18.dp,
+          contentPadding = 14.dp,
+          modifier = Modifier.testTag("settings_github_apk_section"),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Column(modifier = Modifier.weight(1f)) {
+              Text(
+                text = stringResource(R.string.about_home_card_title),
+                style = MaterialTheme.typography.titleSmall,
+              )
+              Text(
+                text = "v${BuildConfig.VERSION_NAME} (Build #${BuildConfig.VERSION_CODE}) · ${
+                  preferences.githubRepoSlug.ifBlank { "Set GitHub repo" }
+                }",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
+            }
+          }
+          Spacer(modifier = Modifier.height(10.dp))
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            OutlinedButton(
+              onClick = {
+                showSettingsSheet = false
+                openAboutLicenses(AboutTab.GITHUB_APK)
+              },
+              modifier = Modifier
+                .weight(1f)
+                .minimumInteractiveComponentSize()
+                .testTag("settings_github_apk_button"),
+            ) {
+              Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+              Spacer(modifier = Modifier.width(6.dp))
+              Text(
+                text = stringResource(R.string.about_home_card_apk_cta),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
+            }
+            OutlinedButton(
+              onClick = {
+                showSettingsSheet = false
+                openAboutLicenses(AboutTab.OPEN_SOURCE_LICENSES)
+              },
+              modifier = Modifier
+                .weight(1f)
+                .minimumInteractiveComponentSize()
+                .testTag("settings_open_source_licenses_button"),
+            ) {
+              Icon(Icons.Filled.Gavel, contentDescription = null, modifier = Modifier.size(16.dp))
+              Spacer(modifier = Modifier.width(6.dp))
+              Text(
+                text = stringResource(R.string.about_home_card_licenses_cta),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
+            }
           }
         }
 

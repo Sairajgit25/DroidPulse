@@ -11,6 +11,7 @@ import com.example.data.local.ThreatSignatureDao
 import com.example.data.firebase.AiAdvisorRepositoryImpl
 import com.example.data.firebase.CloudSyncRepositoryImpl
 import com.example.data.firebase.RemoteConfigRepositoryImpl
+import com.example.data.repository.GitHubReleaseRepositoryImpl
 import com.example.data.repository.HealthRepositoryImpl
 import com.example.data.repository.NetworkDiagnosticsRepositoryImpl
 import com.example.data.repository.PermissionAuditRepositoryImpl
@@ -20,6 +21,7 @@ import com.example.data.repository.SecurityRepositoryImpl
 import com.example.data.repository.SystemMonitorRepositoryImpl
 import com.example.domain.repository.AiAdvisorRepository
 import com.example.domain.repository.CloudSyncRepository
+import com.example.domain.repository.GitHubReleaseRepository
 import com.example.domain.repository.HealthRepository
 import com.example.domain.repository.NetworkDiagnosticsRepository
 import com.example.domain.repository.PermissionAuditRepository
@@ -137,4 +139,10 @@ abstract class RepositoryModule {
   abstract fun bindAiAdvisorRepository(
     impl: AiAdvisorRepositoryImpl,
   ): AiAdvisorRepository
+
+  @Binds
+  @Singleton
+  abstract fun bindGitHubReleaseRepository(
+    impl: GitHubReleaseRepositoryImpl,
+  ): GitHubReleaseRepository
 }

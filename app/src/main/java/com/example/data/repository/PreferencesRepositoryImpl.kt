@@ -77,6 +77,10 @@ class PreferencesRepositoryImpl @Inject constructor(
     preferencesDataSource.dismissBatteryCard()
   }
 
+  override suspend fun setGitHubRepoSlug(slug: String) {
+    preferencesDataSource.setGitHubRepoSlug(slug)
+  }
+
   override suspend fun applySyncedPreferencesLocally(preferences: UserPreferences) {
     val current = preferencesDataSource.preferencesFlow.first()
     if (current.darkThemeEnabled != preferences.darkThemeEnabled) {
